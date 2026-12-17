@@ -97,9 +97,16 @@
   .wlang button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
   .lang{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink-2);padding:12px 0 4px}
   .split{position:relative;height:2px;background:var(--split);margin:10px 22px;flex:none;border-radius:2px}
-  .knot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;
-    background:var(--bg);border:1.5px solid var(--split);border-radius:999px;padding:4px 10px}
-  .knot .ico{width:16px;height:16px;color:var(--muted)}
+  /* 가운데 '자동 대화' 버튼 — 누르면 한국어·몽골어를 알아서 듣고 번역 */
+  .knot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;z-index:2;
+    background:var(--surface);border:1.5px solid var(--split);border-radius:999px;padding:7px 14px;
+    font:600 13px/1 var(--f);color:var(--ink-2);box-shadow:var(--shadow);touch-action:manipulation;white-space:nowrap}
+  .knot .ico{width:17px;height:17px;color:var(--ko)}
+  .knot:active{transform:translate(-50%,-50%) scale(.96)}
+  .knot.on{background:var(--ink);color:var(--bg);border-color:var(--ink);animation:knotring 1.6s infinite}
+  .knot.on .ico{color:var(--bg)}
+  @keyframes knotring{0%{box-shadow:0 0 0 0 rgba(47,91,211,.45)}80%,100%{box-shadow:0 0 0 14px rgba(47,91,211,0)}}
+  @media (prefers-reduced-motion: reduce){.knot.on{animation:none}}
   .feed{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:8px 0 12px;overscroll-behavior:contain}
   .placeholder{margin:auto;text-align:center;color:var(--muted);font-size:16px;line-height:1.65;max-width:290px;text-wrap:balance;padding:8px 0}
 
@@ -113,6 +120,9 @@
   .note.err{color:var(--mn)}
   .note:empty{display:none}
   .pending .t{color:var(--muted);font-weight:400}
+  /* 말하는 도중 미리 보여주는 번역 (확정 전) */
+  .msg.in.preview .t{color:var(--muted);font-weight:400}
+  .msg.in.preview .t::after{content:" …"}
   .dots::after{content:"···";letter-spacing:2px;animation:blink 1.2s infinite}
   @keyframes blink{50%{opacity:.3}}
   .listening .t:empty::after{content:"듣는 중…";color:var(--ko)}
@@ -130,7 +140,26 @@
   .pane.mn .type-row button{background:var(--mn)}
   .type-row .ico{width:20px;height:20px}
 
-  .mic-wrap{display:flex;justify-content:center;padding:6px 0 16px}
+  .mic-wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:6px 0 16px}
+  #viewListen .mic-wrap{display:flex;justify-content:center}
+  /* 자주 쓰는 말 버튼 + 목록 */
+  .phbtn{justify-self:end;width:46px;height:46px;border-radius:50%;border:0;background:var(--soft);color:var(--ink-2);display:grid;place-items:center}
+  .phbtn .ico{width:22px;height:22px}
+  .phbtn[aria-expanded="true"]{background:var(--sel);color:var(--ko)}
+  .phrases{position:absolute;left:14px;right:14px;bottom:96px;z-index:5;max-height:min(58%,360px);display:flex;flex-direction:column;
+    background:var(--surface);border-radius:22px;box-shadow:var(--pop);padding:12px 12px 10px}
+  .pane.bottom .phrases{bottom:calc(env(safe-area-inset-bottom) + 100px)}
+  .ph-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 8px;font-size:14px;color:var(--ink-2)}
+  .ph-head button{border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;padding:2px 6px}
+  .ph-list{overflow-y:auto;display:flex;flex-wrap:wrap;gap:8px;padding:2px}
+  .ph-chip{position:relative;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:9px 13px;font:15px/1.3 var(--f);text-align:left}
+  .ph-chip:active{background:var(--sel)}
+  .ph-chip.custom{padding-right:30px}
+  .ph-chip .del{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:15px}
+  .ph-add{display:flex;gap:8px;padding:10px 2px 0}
+  .ph-add input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:18px;padding:9px 14px;font:15px var(--f)}
+  .ph-add button{width:40px;height:40px;border-radius:50%;border:0;background:var(--ko);color:#fff;font-size:22px;line-height:1;flex:none}
+  .ph-add input:disabled{opacity:.6}
   .pane.bottom .mic-wrap,#viewListen .mic-wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 18px)}
   .pane.top .mic-wrap{padding-bottom:12px}
   .mic{width:64px;height:64px;border-radius:50%;border:0;background:var(--surface);color:var(--ko);display:grid;place-items:center;
@@ -181,6 +210,7 @@
   .nav[aria-current="true"]{background:var(--sel);color:var(--ko);font-weight:600}
   .navsep{border-top:1px dashed var(--line);margin:8px 14px}
   .panel .foot{margin-top:auto;padding:0 14px;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .ver{margin-left:auto;font-size:10px;opacity:.5;font-variant-numeric:tabular-nums}
 
   /* ---------- ⋮ 메뉴 ---------- */
   .popover{position:fixed;z-index:25;top:calc(env(safe-area-inset-top) + 56px);right:12px;min-width:230px;background:var(--surface);
@@ -275,6 +305,7 @@
     <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
     <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
     <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+    <symbol id="i-phrase" viewBox="0 0 24 24"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-9l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z"/><path d="M7 10h10M7 13.5h6"/></symbol>
     <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
   </defs>
 </svg>
@@ -323,14 +354,16 @@
       <div class="lang"><svg class="flag mn"><use href="#flag-mn"/></svg>Монгол хэл</div>
       <div class="feed" id="mnFeed"></div>
       <form class="type-row" hidden><input id="mnInput" placeholder="Энд бичнэ үү" enterkeyhint="send" autocomplete="off"><button aria-label="Илгээх"><svg class="ico"><use href="#i-send"/></svg></button></form>
-      <div class="mic-wrap"><button class="mic mn" data-lang="mn" aria-label="Монголоор ярих"><svg class="ico"><use href="#i-mic"/></svg></button></div>
+      <div class="phrases" hidden data-lang="mn"><div class="ph-head"><b>Түгээмэл хэллэг</b><button type="button" class="ph-x" aria-label="Хаах">×</button></div><div class="ph-list"></div><form class="ph-add"><input placeholder="Хэллэг нэмэх" autocomplete="off" enterkeyhint="done"><button aria-label="Нэмэх">+</button></form></div>
+      <div class="mic-wrap"><button class="phbtn" type="button" aria-label="Түгээмэл хэллэг" aria-expanded="false"><svg class="ico"><use href="#i-phrase"/></svg></button><button class="mic mn" data-lang="mn" aria-label="Монголоор ярих"><svg class="ico"><use href="#i-mic"/></svg></button><span></span></div>
     </div>
-    <div class="split" aria-hidden="true"><span class="knot"><svg class="flag mn"><use href="#flag-mn"/></svg><svg class="ico"><use href="#i-swap"/></svg><svg class="flag kr"><use href="#flag-kr"/></svg></span></div>
+    <div class="split"><button class="knot" id="autoBtn" type="button" aria-pressed="false"></button></div>
     <div class="pane bottom ko" data-lang="ko">
       <div class="lang"><svg class="flag kr"><use href="#flag-kr"/></svg>한국어</div>
       <div class="feed" id="koFeed"></div>
       <form class="type-row" hidden><input id="koInput" placeholder="여기에 입력하세요" enterkeyhint="send" autocomplete="off"><button aria-label="보내기"><svg class="ico"><use href="#i-send"/></svg></button></form>
-      <div class="mic-wrap"><button class="mic ko" data-lang="ko" aria-label="한국어로 말하기"><svg class="ico"><use href="#i-mic"/></svg></button></div>
+      <div class="phrases" hidden data-lang="ko"><div class="ph-head"><b>자주 쓰는 말</b><button type="button" class="ph-x" aria-label="닫기">×</button></div><div class="ph-list"></div><form class="ph-add"><input placeholder="자주 쓰는 말 추가" autocomplete="off" enterkeyhint="done"><button aria-label="추가">+</button></form></div>
+      <div class="mic-wrap"><button class="phbtn" type="button" aria-label="자주 쓰는 말" aria-expanded="false"><svg class="ico"><use href="#i-phrase"/></svg></button><button class="mic ko" data-lang="ko" aria-label="한국어로 말하기"><svg class="ico"><use href="#i-mic"/></svg></button><span></span></div>
     </div>
   </section>
 
@@ -357,7 +390,7 @@
     <button class="nav" data-view="listen"><svg class="ico"><use href="#i-listen"/></svg><span data-i18n="mode_listen">듣기 모드</span></button>
     <div class="navsep"></div>
     <button class="nav" data-view="history"><svg class="ico"><use href="#i-clock"/></svg><span data-i18n="mode_history">기록</span></button>
-    <div class="foot"><svg class="flag kr"><use href="#flag-kr"/></svg><svg class="flag mn"><use href="#flag-mn"/></svg><span data-i18n="foot">한국어 ↔ 몽골어</span></div>
+    <div class="foot"><svg class="flag kr"><use href="#flag-kr"/></svg><svg class="flag mn"><use href="#flag-mn"/></svg><span data-i18n="foot">한국어 ↔ 몽골어</span><span class="ver">v17</span></div>
   </aside>
 </div>
 
@@ -484,13 +517,14 @@ const useServer = () => !!serverBase();          // 서버가 있으면 누구�
 const hasAzure = () => useServer() || !!cfg.azureKey;
 const isReady = () => useServer() || !!cfg.apiKey;
 async function serverFetch(path, opts = {}){
+  const { quiet, ...rest } = opts;
   const res = await fetch(serverBase() + path, {
-    ...opts,
-    headers: { ...(opts.headers || {}), ...(cfg.accessCode ? { 'x-access-code': cfg.accessCode } : {}) }
+    ...rest,
+    headers: { ...(rest.headers || {}), ...(cfg.accessCode ? { 'x-access-code': cfg.accessCode } : {}) }
   });
   // 서버가 사용 코드를 요구하면 입력 창을 띄움
   if (res.status === 401) askCode();
-  if (res.status === 429) toast(t('e_toomany'), 3500);
+  if (res.status === 429 && !quiet) toast(t('e_toomany'), 3500);
   return res;
 }
 function askCode(){
@@ -549,7 +583,12 @@ const I18N = {
     e_azsdk: 'Azure 음성 인식을 불러오지 못했어요. 인터넷 연결을 확인하세요',
     e_azure: 'Azure 음성 인식 중 문제가 생겼어요', e_sr: c => '음성 인식 오류: ' + c,
     tr_fail: '번역 실패: ', tr_need: '메뉴 ☰ → 설정에서 사용 코드를 입력하세요',
-    e_toomany: '잠시 후 다시 시도해 주세요 (짧은 시간에 너무 많이 썼어요)'
+    e_toomany: '잠시 후 다시 시도해 주세요 (짧은 시간에 너무 많이 썼어요)',
+    auto_label: '자동 대화', auto_on: '듣는 중 · 끄기', aria_auto: '자동 대화 켜기·끄기 — 한국어·몽골어를 알아서 듣고 번역',
+    t_auto_on: '자동 대화 시작 — 한국어·몽골어 누구든 그냥 말하세요', t_auto_off: '자동 대화를 껐어요',
+    t_auto_idle: '1분 동안 말이 없어 자동 대화를 껐어요',
+    t_auto_alt: '언어 자동 감지가 안 돼서 한 사람씩 번갈아 들을게요',
+    t_auto_need: '자동 대화는 서버 연결이 필요해요'
   },
   mn: {
     appTitle: 'Хэлмэрч', appSub: '한몽 통역', langShort: 'MN',
@@ -594,7 +633,12 @@ const I18N = {
     e_azsdk: 'Azure яриа таних ачаалж чадсангүй. Интернэтээ шалгана уу',
     e_azure: 'Azure яриа танихад алдаа гарлаа', e_sr: c => 'Яриа танихад алдаа: ' + c,
     tr_fail: 'Орчуулга амжилтгүй: ', tr_need: '☰ цэс → тохиргоонд нэвтрэх кодоо оруулна уу',
-    e_toomany: 'Түр хүлээгээд дахин оролдоно уу (хэт олон хүсэлт илгээлээ)'
+    e_toomany: 'Түр хүлээгээд дахин оролдоно уу (хэт олон хүсэлт илгээлээ)',
+    auto_label: 'Автомат яриа', auto_on: 'Сонсож байна · унтраах', aria_auto: 'Автомат яриа асаах·унтраах — солонгос, монгол яриаг өөрөө таньж орчуулна',
+    t_auto_on: 'Автомат яриа эхэллээ — солонгос, монгол аль нь ч шууд ярина уу', t_auto_off: 'Автомат яриаг унтраалаа',
+    t_auto_idle: '1 минут яриа байхгүй тул автомат яриаг унтраалаа',
+    t_auto_alt: 'Хэлийг автоматаар таньж чадсангүй — ээлжлэн сонсоно',
+    t_auto_need: 'Автомат ярианд сервертэй холболт хэрэгтэй'
   }
 };
 function t(key, ...args){
@@ -695,7 +739,8 @@ function makeMsg(feed, kind, lang){
   return {
     el,
     setSrc(s){ if (src) src.textContent = s; scrollEnd(feed); },
-    setText(s){ el.classList.remove('pending', 'listening'); tx.classList.remove('dots'); tx.textContent = s; scrollEnd(feed); },
+    setText(s){ el.classList.remove('pending', 'listening', 'preview'); tx.classList.remove('dots'); tx.textContent = s; scrollEnd(feed); },
+    setPreview(s){ el.classList.add('pending', 'preview'); tx.classList.remove('dots'); tx.textContent = s; scrollEnd(feed); },
     setPending(){ el.classList.add('pending'); tx.textContent = ''; tx.classList.add('dots'); },
     setListening(on){ el.classList.toggle('listening', on); },
     setNote(s, err = false){ note.textContent = s; note.classList.toggle('err', err); scrollEnd(feed); },
@@ -726,20 +771,25 @@ function makeMsg(feed, kind, lang){
 function addConv(lang, srcText = '', { listening = false } = {}){
   const own = makeMsg(feeds[lang], 'out', lang);
   const oth = makeMsg(feeds[LANGS[lang].other], 'in', LANGS[lang].other);
-  let src = srcText;
+  let src = srcText, finished = false, prev = '';
   own.setText(src);
   own.setListening(listening);
   oth.setPending();
   const api = {
+    lang,
     srcText: () => src,
+    isDone: () => finished,
     setSrc(s){ src = s; own.setText(s); },
-    pending(){ own.setNote(''); oth.setPending(); },
+    // 말하는 도중 미리 번역 (확정 번역이 오면 덮어씀)
+    preview(s){ if (!finished && s){ prev = s; oth.setPreview(s); } },
+    pending(){ own.setNote(''); if (prev) oth.setPreview(prev); else oth.setPending(); },
     done(dst, toLang, ts){
+      finished = true;
       own.setNote(''); own.setSpeak(src, lang); oth.setText(dst); oth.setSpeak(dst, toLang);
       own.setEdit(() => startEdit(lang, src, api, ts));
     },
-    fail(msg){ own.setNote(msg, true); oth.remove(); own.setEdit(() => startEdit(lang, src, api, null)); refreshPlaceholders(); },
-    remove(){ own.remove(); oth.remove(); refreshPlaceholders(); }
+    fail(msg){ finished = true; own.setNote(msg, true); oth.remove(); own.setEdit(() => startEdit(lang, src, api, null)); refreshPlaceholders(); },
+    remove(){ finished = true; own.remove(); oth.remove(); refreshPlaceholders(); }
   };
   return api;
 }
@@ -825,7 +875,8 @@ Rules:
 - Output ONLY the Korean translation. No quotes, no explanations.`
 };
 
-async function translate(text, from, mode){
+async function translate(text, from, mode, opts = {}){
+  const model = opts.model || cfg.model;
   // 같은 모드의 최근 6턴을 맥락으로 함께 보내 대명사·생략 표현을 더 정확하게 번역
   const ctx = history.filter(h => h.mode === mode).slice(-6)
     .map(h => `[${h.from.toUpperCase()}] ${h.src}  =>  ${h.dst}`)
@@ -836,8 +887,9 @@ async function translate(text, from, mode){
   if (useServer()){
     const res = await serverFetch('/translate', {
       method: 'POST',
+      quiet: opts.quiet,
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ from, text, context: ctx, model: cfg.model })
+      body: JSON.stringify({ from, text, context: ctx, model })
     });
     if (res.status === 401) throw new Error(t('e_badcode'));
     if (res.status === 429) throw new Error(t('e_toomany'));
@@ -848,7 +900,7 @@ async function translate(text, from, mode){
 
   // 2) (관리자) 이 기기에 넣은 키로 직접 호출
   if (!cfg.apiKey) throw new Error(t('tr_need'));
-  const body = { model: cfg.model, max_tokens: 1024, system: SYSTEM_PROMPTS[from], messages: [{ role: 'user', content }] };
+  const body = { model, max_tokens: 1024, system: SYSTEM_PROMPTS[from], messages: [{ role: 'user', content }] };
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: {
@@ -869,8 +921,29 @@ async function translate(text, from, mode){
   return (data.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim();
 }
 
-/* 대화 모드: 한 마디 번역 → (읽어주기) → (상대 마이크 자동 켜기) */
-async function handleConv(lang, text, bubble){
+/*
+  말하는 도중 미리 번역 — 말이 끝나기 전에 상대 칸에 흐리게 먼저 보여줌.
+  빠르고 싼 모델(Haiku)로, 1.2초에 한 번·글자가 늘었을 때만, 한 문장에 최대 2번 요청. 실패해도 조용히 넘어감.
+*/
+const PREVIEW_MODEL = 'claude-haiku-5-5';
+function previewer(bubble, lang){
+  let last = '', busy = false, at = 0, count = 0;
+  return {
+    feed(text){
+      text = (text || '').trim();
+      if (bubble.isDone() || busy || count >= 2) return;   // 한 문장에 미리 번역은 최대 2번
+      if (text.length < 6 || text.length - last.length < 4 || Date.now() - at < 1200) return;
+      busy = true; at = Date.now(); last = text; count++;
+      translate(text, lang, 'conv', { model: PREVIEW_MODEL, quiet: true })
+        .then(out => { if (!bubble.isDone()) bubble.preview(out); })
+        .catch(() => {})
+        .finally(() => { busy = false; });
+    }
+  };
+}
+
+/* 대화 모드: 한 마디 번역 → (읽어주기) → (다음 사람 듣기) */
+async function handleConv(lang, text, bubble, opts = {}){
   bubble.setSrc(text);
   bubble.pending();
   try {
@@ -881,9 +954,11 @@ async function handleConv(lang, text, bubble){
     history.push({ from: lang, src: text, dst: out, ts, mode: 'conv' });
     saveHistory();
     if (cfg.autoSpeak) await speak(out, toLang);
-    if (cfg.autoMic && ui.view === 'conv' && !rec) startConv(toLang);
+    if (opts.auto){ if (autoOn && autoMode === 'alt') startConv(toLang, { auto: true }); }
+    else if (cfg.autoMic && ui.view === 'conv' && !rec && !autoOn) startConv(toLang);
   } catch (err) {
     bubble.fail(err.message);
+    if (opts.auto && autoOn && autoMode === 'alt') startConv(lang, { auto: true });
   }
 }
 
@@ -983,6 +1058,7 @@ class AzureSR {
     return 'azure';
   }
   _emit(text, isFinal){
+    if (this._done) return;   // 멈춘 뒤 늦게 도착한 결과는 무시
     if (isFinal){ this._finals.push(text); this._interim = ''; }
     else this._interim = text;
     const results = this._finals.map(t => ({ isFinal: true, 0: { transcript: t + ' ' } }));
@@ -1042,6 +1118,7 @@ function srErrorText(code, lang){
 function toggleConv(lang){
   unlockAudio();
   stopSpeaking();
+  if (autoOn) stopAuto();
   if (rec){
     const same = recLang === lang;
     rec.stop();                                   // 같은 버튼 → 말 끝내고 번역
@@ -1051,8 +1128,9 @@ function toggleConv(lang){
   startConv(lang);
 }
 
-function startConv(lang){
-  const Engine = getEngine();
+function startConv(lang, opts = {}){
+  if (rec) return;
+  const Engine = opts.auto && hasAzure() ? AzureSR : getEngine();
   if (!Engine) return;
   hideTyping();
   const r = new Engine();
@@ -1062,6 +1140,7 @@ function startConv(lang){
   r.maxAlternatives = 1;
 
   const bubble = addConv(lang, '', { listening: true });
+  const pv = previewer(bubble, lang);
   let finalText = '', failed = false;
 
   r.onstart = () => setMicActive(lang);
@@ -1071,7 +1150,10 @@ function startConv(lang){
     for (const res of e.results){
       if (res.isFinal) finalText += res[0].transcript; else interim += res[0].transcript;
     }
-    bubble.setSrc((finalText + interim).trim());
+    const now = (finalText + interim).trim();
+    bubble.setSrc(now);
+    pv.feed(now);
+    if (opts.auto && now) autoLastSpeech = Date.now();
   };
   r.onerror = e => {
     if (e.error === 'aborted') return;
@@ -1082,11 +1164,181 @@ function startConv(lang){
     rec = null; recLang = null;
     setMicActive(null);
     const text = (finalText || bubble.srcText()).trim();
-    if (!text || failed){ bubble.remove(); return; }
-    handleConv(lang, text, bubble);
+    if (!text || failed){
+      bubble.remove();
+      // 번갈아 듣기(자동 대화 대체 방식): 말이 없었으면 같은 사람을 다시 들음
+      if (opts.auto && autoOn && autoMode === 'alt' && !failed) setTimeout(() => { if (autoOn && !rec) startConv(lang, { auto: true }); }, 300);
+      else if (opts.auto && failed && autoOn) stopAuto();
+      return;
+    }
+    handleConv(lang, text, bubble, { auto: opts.auto });
   };
   rec = r; recLang = lang;
   try { r.start(); } catch { rec = null; recLang = null; bubble.remove(); toast(t('t_sr_start')); }
+}
+
+/* =========================================================
+   자동 대화 — 가운데 버튼 한 번으로, 누가 말하든 알아서 듣고 번역
+   1) Azure '언어 자동 감지'(한국어·몽골어)로 계속 듣기
+   2) 그게 안 되면 한 사람씩 번갈아 듣기로 자동 전환
+   번역을 읽어주는 동안 들린 소리(스피커 소리)는 버림
+   ========================================================= */
+let autoOn = false, autoMode = 'lid', autoRec = null, autoLive = null;
+let autoLastSpeech = 0, autoIdleTimer = null, autoTokTimer = null;
+
+function renderAutoBtn(){
+  const b = $('#autoBtn');
+  if (!b) return;
+  b.classList.toggle('on', autoOn);
+  b.setAttribute('aria-pressed', String(autoOn));
+  b.setAttribute('aria-label', t('aria_auto'));
+  b.innerHTML = `${flag(guest())}${ico('mic')}<span></span>${flag(owner())}`;
+  b.querySelector('span').textContent = autoOn ? t('auto_on') : t('auto_label');
+}
+function toggleAuto(){
+  unlockAudio();
+  if (autoOn){ stopAuto(); toast(t('t_auto_off'), 1800); }
+  else startAuto();
+}
+function startAuto(){
+  if (!hasAzure()){ toast(t('t_auto_need'), 4000); return; }
+  if (rec){ try { rec.abort(); } catch {} }
+  stopSpeaking();
+  hideTyping();
+  closePhrases();
+  autoOn = true;
+  autoMode = 'lid';
+  autoLastSpeech = Date.now();
+  renderAutoBtn();
+  toast(t('t_auto_on'), 3000);
+  clearInterval(autoIdleTimer);
+  autoIdleTimer = setInterval(() => {
+    if (autoOn && !ttsActive && Date.now() - autoLastSpeech > 60000){ stopAuto(); toast(t('t_auto_idle'), 3500); }
+  }, 5000);
+  startAutoLid();
+}
+function stopAuto(){
+  autoOn = false;
+  clearInterval(autoIdleTimer);
+  clearInterval(autoTokTimer);
+  if (autoLive){ autoLive.b.remove(); autoLive = null; }
+  const r = autoRec;
+  autoRec = null;
+  if (r){ try { r.stopContinuousRecognitionAsync(() => { try { r.close(); } catch {} }, () => { try { r.close(); } catch {} }); } catch {} }
+  if (rec){ try { rec.abort(); } catch {} }
+  setMicActive(null);
+  renderAutoBtn();
+}
+// 한글이 많으면 한국어, 키릴 문자가 많으면 몽골어 — 애매하면 Azure가 판단한 언어
+function autoLangOf(sdk, result, text){
+  const h = (text.match(/[\uac00-\ud7a3]/g) || []).length;
+  const c = (text.match(/[\u0400-\u04ff]/g) || []).length;
+  if (h > c) return 'ko';
+  if (c > h) return 'mn';
+  try {
+    const l = sdk.AutoDetectSourceLanguageResult.fromResult(result).language || '';
+    if (/^ko/i.test(l)) return 'ko';
+    if (/^mn/i.test(l)) return 'mn';
+  } catch {}
+  return null;
+}
+async function startAutoLid(){
+  let sdk, tok = null;
+  try {
+    sdk = await loadAzureSDK();
+    if (useServer()){ sttToken = null; tok = await getSttToken(); }
+  } catch (err) {
+    toast(srErrorText(err?.code || 'azure-sdk'));
+    stopAuto();
+    return;
+  }
+  if (!autoOn) return;
+  let r, gotAny = false, sessStart = Date.now();
+  const fallback = () => {
+    if (!autoOn) return;
+    try { r?.close(); } catch {}
+    autoRec = null;
+    autoMode = 'alt';
+    toast(t('t_auto_alt'), 3500);
+    startConv(owner(), { auto: true });
+  };
+  try {
+    const region = tok ? tok.region : (cfg.azureRegion || 'koreacentral');
+    // 계속 언어 감지는 v2 주소로 연결해야 함
+    const sc = sdk.SpeechConfig.fromEndpoint(new URL(`wss://${region}.stt.speech.microsoft.com/speech/universal/v2`), tok ? undefined : cfg.azureKey);
+    if (tok) sc.authorizationToken = tok.token;
+    sc.setProperty(sdk.PropertyId.SpeechServiceConnection_LanguageIdMode, 'Continuous');
+    const lid = sdk.AutoDetectSourceLanguageConfig.fromLanguages(['ko-KR', 'mn-MN']);
+    r = autoRec = sdk.SpeechRecognizer.FromConfig(sc, lid, sdk.AudioConfig.fromDefaultMicrophoneInput());
+  } catch {
+    fallback();
+    return;
+  }
+  const timing = res => { const a = sessStart + (res.offset || 0) / 1e4; return [a, a + (res.duration || 0) / 1e4]; };
+  r.sessionStarted = () => { sessStart = Date.now(); };
+  r.recognizing = (s, e) => {
+    if (!autoOn || autoRec !== r) return;
+    const text = (e.result.text || '').trim();
+    if (!text) return;
+    gotAny = true;
+    if (ttsActive) return;                       // 번역을 읽어주는 중엔 화면에 안 띄움
+    const lang = autoLangOf(sdk, e.result, text);
+    if (!lang) return;
+    autoLastSpeech = Date.now();
+    if (!autoLive || autoLive.lang !== lang){
+      autoLive?.b.remove();
+      const b = addConv(lang, '', { listening: true });
+      autoLive = { lang, b, pv: previewer(b, lang) };
+      setMicActive(lang);
+    }
+    autoLive.b.setSrc(text);
+    autoLive.pv.feed(text);
+  };
+  r.recognized = (s, e) => {
+    if (!autoOn || autoRec !== r) return;
+    if (e.result.reason !== sdk.ResultReason.RecognizedSpeech) return;
+    const text = (e.result.text || '').trim();
+    const live = autoLive;
+    autoLive = null;
+    setMicActive(null);
+    if (!text){ live?.b.remove(); return; }
+    gotAny = true;
+    const [a, b] = timing(e.result);
+    if (heardDuringTts(a, b)){ live?.b.remove(); return; }   // 스피커 소리를 다시 들은 것
+    const lang = autoLangOf(sdk, e.result, text) || live?.lang;
+    if (!lang){ live?.b.remove(); return; }
+    autoLastSpeech = Date.now();
+    let bubble = live?.b;
+    if (!live || live.lang !== lang){ live?.b.remove(); bubble = addConv(lang, text); }
+    handleConv(lang, text, bubble, { auto: true });
+  };
+  r.canceled = (s, e) => {
+    if (autoRec !== r || e.reason !== sdk.CancellationReason.Error) return;
+    const code = AzureSR.prototype._map(e.errorCode, e.errorDetails, sdk);
+    if (!gotAny && !['not-allowed', 'azure-auth', 'bad-code', 'network'].includes(code)) return fallback();
+    autoRec = null;
+    try { r.close(); } catch {}
+    if (autoOn){ toast(srErrorText(code)); stopAuto(); }
+  };
+  r.sessionStopped = () => {
+    if (!autoOn || autoRec !== r) return;
+    autoRec = null;
+    try { r.close(); } catch {}
+    setTimeout(() => { if (autoOn && !autoRec && autoMode === 'lid') startAutoLid(); }, 300);
+  };
+  r.startContinuousRecognitionAsync(
+    () => setMicActive(null),
+    err => {
+      const code = AzureSR.prototype._map(null, err, sdk);
+      if (['not-allowed', 'azure-auth'].includes(code)){ toast(srErrorText(code)); stopAuto(); }
+      else fallback();
+    }
+  );
+  // 서버 토큰은 10분짜리 → 7분마다 새로 받아 끊기지 않게
+  clearInterval(autoTokTimer);
+  if (tok) autoTokTimer = setInterval(async () => {
+    try { sttToken = null; const nt = await getSttToken(); if (autoRec) autoRec.authorizationToken = nt.token; } catch {}
+  }, 7 * 60000);
 }
 
 /* =========================================================
@@ -1264,11 +1516,24 @@ const TTS_PROVIDERS = {
   }
 };
 
+let ttsActive = 0, ttsStartNow = 0;
+const ttsWins = [];   // [시작, 끝] (ms) — 최근 읽어준 구간
+function heardDuringTts(a, b){
+  if (ttsActive && b > ttsStartNow - 200) return true;
+  return ttsWins.some(([s, e]) => a < e + 700 && b > s - 200);
+}
 async function speak(text, lang){
   // 한국어는 기기 내장 음성으로 충분 → 몽골어는 서버 > Azure 키 > 기기 순
   const provider = lang === 'ko' ? 'browser' : useServer() ? 'server' : cfg.azureKey ? 'azure' : 'browser';
+  const t0 = Date.now();
+  ttsActive++; ttsStartNow = t0;
   try { await TTS_PROVIDERS[provider](text, lang); }
   catch (err) { toast(t('t_tts_fail') + err.message); }
+  finally {
+    ttsActive = Math.max(0, ttsActive - 1);
+    ttsWins.push([t0, Date.now()]);
+    if (ttsWins.length > 12) ttsWins.shift();
+  }
 }
 if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
 
@@ -1317,6 +1582,117 @@ document.querySelectorAll('.pane').forEach(pane => {
 });
 
 /* =========================================================
+   자주 쓰는 말 — 누르면 번역 없이 바로 상대 언어로 보여주고 읽어줌
+   (각 칸 마이크 옆 말풍선 버튼, 그 칸 사람의 언어로 표시)
+   ========================================================= */
+const PH_KEY = 'hm-interp-phrases';
+const PHRASES = [
+  { ko: '안녕하세요', mn: 'Сайн байна уу' },
+  { ko: '감사합니다', mn: 'Баярлалаа' },
+  { ko: '잠시만 기다려 주세요', mn: 'Түр хүлээнэ үү' },
+  { ko: '다시 한 번 말해 주세요', mn: 'Дахиад нэг хэлж өгнө үү' },
+  { ko: '천천히 말해 주세요', mn: 'Арай удаан ярина уу' },
+  { ko: '네, 맞아요', mn: 'Тийм ээ, зөв' },
+  { ko: '아니요', mn: 'Үгүй' },
+  { ko: '알겠어요', mn: 'Ойлголоо' },
+  { ko: '이해가 잘 안 돼요', mn: 'Сайн ойлгосонгүй' },
+  { ko: '괜찮아요', mn: 'Зүгээр ээ' },
+  { ko: '미안합니다', mn: 'Уучлаарай' },
+  { ko: '도와드릴까요?', mn: 'Танд туслах уу?' },
+  { ko: '화장실이 어디예요?', mn: 'Ариун цэврийн өрөө хаана байна вэ?' },
+  { ko: '얼마예요?', mn: 'Энэ хэд вэ?' }
+];
+let customPhrases = loadJSON(PH_KEY, []);
+const PH_UI = { ko: { adding: '번역 중…', add: '자주 쓰는 말 추가' }, mn: { adding: 'Орчуулж байна…', add: 'Хэллэг нэмэх' } };
+
+function closePhrases(){
+  document.querySelectorAll('#viewConv .phrases').forEach(p => { p.hidden = true; });
+  document.querySelectorAll('#viewConv .phbtn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+}
+function renderPhrases(box){
+  const lang = box.dataset.lang;
+  const list = box.querySelector('.ph-list');
+  list.innerHTML = '';
+  const all = [...customPhrases.map(p => ({ ...p, custom: true })), ...PHRASES];
+  for (const p of all){
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ph-chip' + (p.custom ? ' custom' : '');
+    b.textContent = p[lang];
+    b.onclick = e => {
+      if (e.target.closest('.del')) return;
+      closePhrases();
+      sayPhrase(lang, p);
+    };
+    if (p.custom){
+      const x = document.createElement('span');
+      x.className = 'del';
+      x.textContent = '×';
+      x.setAttribute('role', 'button');
+      x.setAttribute('aria-label', lang === 'ko' ? '지우기' : 'Устгах');
+      x.onclick = () => {
+        customPhrases = customPhrases.filter(c => !(c.ko === p.ko && c.mn === p.mn));
+        saveJSON(PH_KEY, customPhrases);
+        document.querySelectorAll('#viewConv .phrases').forEach(renderPhrases);
+      };
+      b.appendChild(x);
+    }
+    list.appendChild(b);
+  }
+}
+function sayPhrase(lang, p){
+  unlockAudio();
+  stopSpeaking();
+  const other = LANGS[lang].other;
+  const b = addConv(lang, p[lang]);
+  const ts = Date.now();
+  b.done(p[other], other, ts);
+  history.push({ from: lang, src: p[lang], dst: p[other], ts, mode: 'conv' });
+  saveHistory();
+  speak(p[other], other);
+}
+document.querySelectorAll('#viewConv .pane').forEach(pane => {
+  const box = pane.querySelector('.phrases');
+  const btn = pane.querySelector('.phbtn');
+  const lang = box.dataset.lang;
+  renderPhrases(box);
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    const open = box.hidden;
+    closePhrases();
+    hideTyping();
+    if (open){ renderPhrases(box); box.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+  });
+  box.querySelector('.ph-x').addEventListener('click', closePhrases);
+  const form = box.querySelector('.ph-add');
+  const input = form.querySelector('input');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    input.disabled = true;
+    input.value = '';
+    input.placeholder = PH_UI[lang].adding;
+    try {
+      const out = await translate(text, lang, 'conv');
+      const pair = { [lang]: text, [LANGS[lang].other]: out };
+      customPhrases = [pair, ...customPhrases.filter(c => c[lang] !== text)].slice(0, 30);
+      saveJSON(PH_KEY, customPhrases);
+      document.querySelectorAll('#viewConv .phrases').forEach(renderPhrases);
+    } catch (err) {
+      toast(err.message);
+      input.value = text;
+    } finally {
+      input.disabled = false;
+      input.placeholder = PH_UI[lang].add;
+    }
+  });
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.phrases') && !e.target.closest('.phbtn')) closePhrases();
+});
+
+/* =========================================================
    화면 전환 · 메뉴
    ========================================================= */
 let wakeLock = null;
@@ -1336,6 +1712,8 @@ document.addEventListener('visibilitychange', () => {
 });
 
 function setView(view){
+  if (autoOn) stopAuto();
+  closePhrases();
   if (rec){ try { rec.abort(); } catch {} }
   if (listenOn) stopListen();
   stopSpeaking();
@@ -1367,9 +1745,8 @@ function layoutPanes(){
     p.classList.toggle('bottom', p.dataset.lang === own);
     p.classList.toggle('top', p.dataset.lang === gst);
   });
-  // 칸 사이 배지: 위 칸 국기 → 아래 칸 국기 순서
-  const knot = $('#viewConv .knot');
-  if (knot) knot.innerHTML = `${flag(gst)}${ico('swap')}${flag(own)}`;
+  // 칸 사이 '자동 대화' 버튼: 위 칸 국기 → 아래 칸 국기 순서
+  renderAutoBtn();
 }
 function applyLang(){
   document.documentElement.lang = ui.lang;
@@ -1394,6 +1771,8 @@ function applyLang(){
 }
 function setLang(lang){
   if (lang === ui.lang) return;
+  if (autoOn) stopAuto();
+  closePhrases();
   if (rec){ try { rec.abort(); } catch {} }
   if (listenOn) stopListen();
   ui.lang = lang;
@@ -1455,6 +1834,7 @@ $('#langBtn').addEventListener('click', () => {
 });
 document.querySelectorAll('[data-setlang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setlang)));
 document.querySelectorAll('#viewConv .mic').forEach(b => b.addEventListener('click', () => toggleConv(b.dataset.lang)));
+$('#autoBtn').addEventListener('click', toggleAuto);
 $('#listenMic').addEventListener('click', toggleListen);
 $('#dirBtn').addEventListener('click', () => { ui.listenFrom = LANGS[ui.listenFrom].other; saveUI(); renderDir(); });
 

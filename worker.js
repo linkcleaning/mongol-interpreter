@@ -22,7 +22,7 @@
 const ALLOWED_MODELS = ['claude-sonnet-5-5', 'claude-haiku-5-5'];
 
 // 1분당 IP별 최대 요청 수 (서버 인스턴스마다 따로 세는 간단한 제한)
-const LIMITS = { '/translate': 20, '/tts': 30, '/stt-token': 10, '/ping': 30 };
+const LIMITS = { '/translate': 60, '/tts': 30, '/stt-token': 10, '/ping': 30 };
 const hits = new Map();   // key → { n, reset }
 function tooMany(ip, path){
   const max = LIMITS[path];
