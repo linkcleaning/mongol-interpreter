@@ -1,9 +1,10 @@
 // 서비스 워커 — 앱 화면(셸)만 캐시. 번역·TTS API 호출은 항상 네트워크로.
 // 파일을 수정해 배포할 때마다 버전 숫자를 올려야 사용자 폰에서 새 버전으로 바뀝니다.
-const CACHE = 'hm-interp-v17';
+const CACHE = 'hm-interp-v18';
 const ASSETS = [
   './',
   './index.html',
+  './privacy.html',
   './manifest.json',
   './favicon-32.png',
   './apple-touch-icon.png',

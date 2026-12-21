@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>개인정보 처리방침 · 한몽 통역</title>
+<meta name="theme-color" content="#ffffff">
+<style>
+  :root{--ink:#1d1d1f;--muted:#6b6b72;--line:#e6e6ea;--ko:#1f5fd1;--bg:#fff}
+  @media (prefers-color-scheme:dark){:root{--ink:#f2f2f4;--muted:#a0a0a8;--line:#2e2e33;--ko:#7aa7ff;--bg:#121214}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif}
+  main{max-width:680px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 20px 48px}
+  nav{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px}
+  nav a{color:var(--ko);text-decoration:none;font-size:15px}
+  .tabs{display:flex;gap:6px}
+  .tabs button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px;font:14px inherit}
+  .tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  h1{font-size:24px;margin:8px 0 4px}
+  h2{font-size:17px;margin:28px 0 6px}
+  p,li{color:var(--ink)}
+  .muted{color:var(--muted);font-size:14px}
+  ul{padding-left:20px;margin:6px 0}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+  th,td{border-top:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="./">← 한몽 통역</a>
+    <div class="tabs">
+      <button type="button" data-l="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-l="mn" aria-pressed="false">Монгол</button>
+    </div>
+  </nav>
+
+  <article lang="ko" data-l="ko">
+    <h1>개인정보 처리방침</h1>
+    <p class="muted">한몽 통역 (한국어 ↔ 몽골어 대화 통역) · 시행일 2026년 12월 21일</p>
+
+    <h2>1. 한눈에 보기</h2>
+    <ul>
+      <li>회원가입·로그인이 없고, 이름·전화번호·이메일 같은 개인정보를 받지 않습니다.</li>
+      <li>마이크 소리는 말을 글자로 바꾸는 데에만 쓰고, 녹음 파일로 저장하지 않습니다.</li>
+      <li>대화 기록은 사용자의 휴대폰 안에만 저장되며, 앱 개발자가 볼 수 없습니다.</li>
+      <li>광고, 사용 분석(트래킹) 도구를 쓰지 않습니다.</li>
+    </ul>
+
+    <h2>2. 처리하는 정보와 목적</h2>
+    <table>
+      <tr><th>정보</th><th>목적</th><th>보관</th></tr>
+      <tr><td>마이크 음성</td><td>말을 글자로 바꾸기(음성 인식)</td><td>저장하지 않음</td></tr>
+      <tr><td>말한 내용(글자)</td><td>번역, 몽골어 음성 읽어주기</td><td>서버에 저장하지 않음 · 처리 후 바로 폐기</td></tr>
+      <tr><td>대화 기록·자주 쓰는 말·설정</td><td>이전 대화 다시 보기</td><td>이 휴대폰에만 저장 · 사용자가 '대화 지우기'로 삭제</td></tr>
+      <tr><td>접속 IP 주소</td><td>짧은 시간에 너무 많은 요청을 막기(남용 방지)</td><td>서버 메모리에 약 1분간만 유지</td></tr>
+    </table>
+
+    <h2>3. 처리를 맡기는 곳 (외부 서비스)</h2>
+    <p>통역 기능을 위해 말한 내용이 아래 서비스로 전송되어 처리됩니다. 각 회사는 자신의 개인정보 처리방침에 따라 정보를 처리합니다.</p>
+    <ul>
+      <li><b>Cloudflare</b> (미국) — 앱과 아래 서비스 사이를 이어 주는 중계 서버</li>
+      <li><b>Anthropic</b> (미국) — 한국어·몽골어 번역</li>
+      <li><b>Microsoft Azure Speech</b> (대한민국 중부 지역) — 몽골어 음성 읽어주기, 음성 인식('Azure' 선택 시·자동 대화)</li>
+      <li><b>휴대폰 기본 음성 인식</b> (Google 또는 Apple) — 음성 인식을 '기기 내장'으로 쓸 때, 각 휴대폰 제조사 정책에 따름</li>
+    </ul>
+
+    <h2>4. 마이크 권한</h2>
+    <p>마이크 권한은 말을 알아듣는 데에만 씁니다. 마이크 버튼이나 '자동 대화'를 켠 동안에만 듣고, 끄면 바로 멈춥니다. 권한은 휴대폰 설정에서 언제든 끌 수 있으며, 꺼도 글자로 입력해서 번역할 수 있습니다.</p>
+
+    <h2>5. 정보 삭제</h2>
+    <p>앱 메뉴의 '대화 지우기'로 대화 기록을 지울 수 있고, 앱을 지우면 휴대폰에 저장된 모든 정보가 함께 지워집니다. 서버에는 말한 내용이 남지 않으므로 따로 삭제를 요청할 정보가 없습니다.</p>
+
+    <h2>6. 아동</h2>
+    <p>이 앱은 어린이를 대상으로 하지 않으며, 어린이의 개인정보를 일부러 수집하지 않습니다.</p>
+
+    <h2>7. 문의</h2>
+    <p>운영: 링크클린<br>전화: 050-6520-0440</p>
+    <p class="muted">이 방침이 바뀌면 이 페이지에 시행일과 함께 알립니다.</p>
+  </article>
+
+  <article lang="mn" data-l="mn" hidden>
+    <h1>Хувийн мэдээллийн бодлого</h1>
+    <p class="muted">Солонгос ↔ Монгол хэлмэрч · Хүчин төгөлдөр болсон: 2026 оны 12-р сарын 21</p>
+
+    <h2>1. Товчоор</h2>
+    <ul>
+      <li>Бүртгэл, нэвтрэлт байхгүй. Нэр, утас, имэйл зэрэг хувийн мэдээлэл авахгүй.</li>
+      <li>Микрофоны дууг зөвхөн яриаг бичвэр болгоход ашиглах ба бичлэг болгон хадгалахгүй.</li>
+      <li>Ярианы түүх зөвхөн таны утсанд хадгалагдах ба хөгжүүлэгч харах боломжгүй.</li>
+      <li>Зар сурталчилгаа, хэрэглээ хянах хэрэгсэл ашигладаггүй.</li>
+    </ul>
+
+    <h2>2. Боловсруулах мэдээлэл ба зорилго</h2>
+    <table>
+      <tr><th>Мэдээлэл</th><th>Зорилго</th><th>Хадгалалт</th></tr>
+      <tr><td>Микрофоны дуу</td><td>Яриа таних</td><td>Хадгалахгүй</td></tr>
+      <tr><td>Хэлсэн үг (бичвэр)</td><td>Орчуулга, монгол дуу хоолойгоор унших</td><td>Серверт хадгалахгүй · боловсруулсны дараа устгана</td></tr>
+      <tr><td>Ярианы түүх, хэллэг, тохиргоо</td><td>Өмнөх яриаг дахин харах</td><td>Зөвхөн энэ утсанд · «Яриа устгах»-аар устгана</td></tr>
+      <tr><td>IP хаяг</td><td>Хэт олон хүсэлтээс сэргийлэх</td><td>Серверийн санах ойд 1 минут орчим</td></tr>
+    </table>
+
+    <h2>3. Гадны үйлчилгээ</h2>
+    <p>Хэлмэрчлэх үйлчилгээнд таны хэлсэн үг дараах үйлчилгээ рүү илгээгдэнэ. Компани бүр өөрийн бодлогын дагуу боловсруулна.</p>
+    <ul>
+      <li><b>Cloudflare</b> (АНУ) — дамжуулах сервер</li>
+      <li><b>Anthropic</b> (АНУ) — солонгос, монгол орчуулга</li>
+      <li><b>Microsoft Azure Speech</b> (Солонгос) — монгол дуу хоолой, яриа таних</li>
+      <li><b>Утасны яриа таних</b> (Google эсвэл Apple) — «Төхөөрөмжийн» сонголттой үед</li>
+    </ul>
+
+    <h2>4. Микрофоны зөвшөөрөл</h2>
+    <p>Микрофоныг зөвхөн яриа танихад ашиглана. Микрофоны товч эсвэл «Автомат яриа» асаалттай үед л сонсож, унтраахад шууд зогсоно. Утасны тохиргооноос хэзээ ч хааж болох ба хаасан ч бичиж орчуулах боломжтой.</p>
+
+    <h2>5. Мэдээлэл устгах</h2>
+    <p>Цэсний «Яриа устгах»-аар түүхийг устгана. Аппыг устгавал утсан дахь бүх мэдээлэл хамт устна. Серверт хэлсэн үг үлддэггүй.</p>
+
+    <h2>6. Хүүхэд</h2>
+    <p>Энэ апп хүүхдэд зориулагдаагүй бөгөөд хүүхдийн мэдээллийг санаатайгаар цуглуулахгүй.</p>
+
+    <h2>7. Холбоо барих</h2>
+    <p>Эрхлэгч: LinkClean (링크클린)<br>Утас: +82 50-6520-0440</p>
+  </article>
+</main>
+<script>
+  const pick = l => {
+    document.querySelectorAll('article').forEach(a => { a.hidden = a.dataset.l !== l; });
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+    document.documentElement.lang = l;
+  };
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => pick(b.dataset.l)));
+  const want = new URLSearchParams(location.search).get('lang') || (/^mn/i.test(navigator.language || '') ? 'mn' : 'ko');
+  pick(want === 'mn' ? 'mn' : 'ko');
+</script>
+</body>
+</html>
