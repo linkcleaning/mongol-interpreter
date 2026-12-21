@@ -216,6 +216,36 @@
   #netbar{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 168px);transform:translateX(-50%);z-index:35;
     background:#b3261e;color:#fff;padding:8px 16px;border-radius:999px;font-size:13.5px;box-shadow:var(--pop);white-space:nowrap}
   .msg .note.wait{color:var(--muted);font-size:12px}
+  /* ---------- v19: 하단 대형 마이크 · 여백 · 역번역 ---------- */
+  .bigbar{order:3;flex:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 18px calc(env(safe-area-inset-bottom) + 16px);
+    background:var(--bg);border-top:1px solid var(--line)}
+  .mic.big{width:auto;height:74px;border-radius:24px;display:flex;align-items:center;gap:10px;padding:0 12px 0 14px;justify-content:flex-start;text-align:left}
+  .mic.big .flag{width:30px;height:20px;flex:none;border-radius:4px}
+  .mic.big .bl{display:flex;flex-direction:column;line-height:1.2;flex:1;min-width:0}
+  .mic.big .bl b{font-size:18px;font-weight:700;color:var(--ink)}
+  .mic.big .bl small{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mic.big .bl b{white-space:nowrap}
+  .mic.big .ico{width:28px;height:28px;flex:none}
+  .mic.big.active .bl b,.mic.big.active .bl small{color:#fff}
+  .mic.big.active .bl small{opacity:.85}
+  /* 칸 안의 작은 마이크는 숨김 — 마주 앉아 '화면 뒤집기'를 켰을 때만 위(상대) 칸에 남김 */
+  #viewConv .pane .mic-wrap{display:flex;align-items:center;justify-content:flex-start;gap:14px;padding:4px 0 10px}
+  #viewConv .pane.bottom .mic-wrap .mic,body:not(.flipped) #viewConv .pane.top .mic-wrap .mic{display:none}
+  body.flipped #viewConv .pane.top .mic-wrap{justify-content:center}
+  #viewConv .pane .phbtn{width:44px;height:44px}
+  #viewConv .pane.bottom .phrases{bottom:62px}
+  #viewConv .pane.top .phrases{bottom:62px}
+  body.flipped #viewConv .pane.top .phrases{bottom:96px}
+  .pane{padding:0 24px}
+  .feed{gap:24px;padding:14px 0 16px}
+  .msg{gap:6px}
+  .msg.out .t{font-size:17px;line-height:1.5}
+  .msg.in .t{font-size:24px;line-height:1.5}
+  .acts{margin-top:4px;gap:16px}
+  .msg .back{margin:6px 0 0;align-self:stretch;text-align:left;font-size:14.5px;line-height:1.5;color:var(--ink-2);
+    background:var(--soft);border-radius:14px;padding:8px 12px}
+  .msg .back i{display:block;font-style:normal;font-size:11.5px;color:var(--muted);margin-bottom:2px}
+
 
   /* ---------- ⋮ 메뉴 ---------- */
   .popover{position:fixed;z-index:25;top:calc(env(safe-area-inset-top) + 56px);right:12px;min-width:230px;background:var(--surface);
@@ -370,6 +400,11 @@
       <div class="phrases" hidden data-lang="ko"><div class="ph-head"><b>자주 쓰는 말</b><button type="button" class="ph-x" aria-label="닫기">×</button></div><div class="ph-list"></div><form class="ph-add"><input placeholder="자주 쓰는 말 추가" autocomplete="off" enterkeyhint="done"><button aria-label="추가">+</button></form></div>
       <div class="mic-wrap"><button class="phbtn" type="button" aria-label="자주 쓰는 말" aria-expanded="false"><svg class="ico"><use href="#i-phrase"/></svg></button><button class="mic ko" data-lang="ko" aria-label="한국어로 말하기"><svg class="ico"><use href="#i-mic"/></svg></button><span></span></div>
     </div>
+    <!-- 한 손으로 누르는 하단 대형 마이크 (각 버튼은 그 언어로 표시) -->
+    <div class="bigbar">
+      <button class="mic big ko" data-lang="ko" aria-label="한국어로 말하기"><svg class="flag kr"><use href="#flag-kr"/></svg><span class="bl"><b>한국어</b><small>눌러서 말해요</small></span><svg class="ico"><use href="#i-mic"/></svg></button>
+      <button class="mic big mn" data-lang="mn" aria-label="Монголоор ярих"><svg class="flag mn"><use href="#flag-mn"/></svg><span class="bl"><b>Монгол</b><small>Дарж ярих</small></span><svg class="ico"><use href="#i-mic"/></svg></button>
+    </div>
   </section>
 
   <!-- 듣기 모드 -->
@@ -401,13 +436,8 @@
 
 <!-- ⋮ 옵션 메뉴 -->
 <div class="popover" id="pop" role="menu" hidden>
-  <button class="opt" role="menuitemradio" data-opt="autoMic" data-val="1"><span data-i18n="opt_autoMic1">마이크 자동 켜기</span><svg class="ico"><use href="#i-check"/></svg></button>
-  <button class="opt" role="menuitemradio" data-opt="autoMic" data-val="0"><span data-i18n="opt_autoMic0">마이크 직접 켜기</span><svg class="ico"><use href="#i-check"/></svg></button>
-  <div class="osep"></div>
-  <button class="opt" role="menuitemradio" data-opt="autoSpeak" data-val="1"><span data-i18n="opt_speak1">번역 결과 읽어주기</span><svg class="ico"><use href="#i-check"/></svg></button>
-  <button class="opt" role="menuitemradio" data-opt="autoSpeak" data-val="0"><span data-i18n="opt_speak0">번역 결과 읽지 않기</span><svg class="ico"><use href="#i-check"/></svg></button>
-  <div class="osep"></div>
   <button class="opt" role="menuitemcheckbox" id="flipOpt"><span data-i18n="opt_flip">상대방 화면 뒤집기</span><svg class="ico"><use href="#i-check"/></svg></button>
+  <div class="osep"></div>
   <button class="opt danger" role="menuitem" id="clearOpt"><span data-i18n="opt_clear">대화 지우기</span></button>
 </div>
 
@@ -428,6 +458,16 @@
         <option value="mn-MN-BataaNeural" data-i18n="voice_m"></option>
       </select>
     </label>
+    <h3 data-i18n="set_conv_h">대화</h3>
+    <label><span data-i18n="set_speak">번역 결과 소리로 읽기</span>
+      <select id="f-autoSpeak" name="autoSpeak"><option value="1" data-i18n="opt_speak1"></option><option value="0" data-i18n="opt_speak0"></option></select>
+    </label>
+    <label><span data-i18n="set_automic">번역 뒤 상대 마이크</span>
+      <select id="f-autoMic" name="autoMic"><option value="0" data-i18n="opt_autoMic0"></option><option value="1" data-i18n="opt_autoMic1"></option></select>
+    </label>
+    <label><span data-i18n="set_back">역번역으로 다시 확인</span>
+      <select id="f-backTr" name="backTr"><option value="1" data-i18n="opt_back1"></option><option value="0" data-i18n="opt_back0"></option></select>
+    </label>
     <label><span data-i18n="set_quality">번역 품질</span>
       <select id="f-model" name="model">
         <option value="claude-sonnet-5-5" data-i18n="q_sonnet"></option>
@@ -442,7 +482,7 @@
       <button value="cancel" formnovalidate data-i18n="btn_cancel">취소</button>
       <button value="save" data-i18n="btn_save">저장</button>
     </div>
-    <p class="verline">한몽 통역 · v18</p>
+    <p class="verline">한몽 통역 · v19</p>
   </form>
 </dialog>
 
@@ -496,6 +536,7 @@ const DEFAULTS = {
   model: 'claude-sonnet-5-5',
   autoSpeak: true,            // 번역 결과 읽어주기
   autoMic: false,             // 번역 후 상대 마이크 자동 켜기
+  backTr: true,               // 역번역(재확인) 한 줄 보여주기
   sttProvider: 'device',      // 'device' | 'azure' — 음성 인식 엔진
   azureVoice: 'mn-MN-YesuiNeural'
 };
@@ -530,8 +571,10 @@ const I18N = {
     name_ko: '한국어', name_mn: '몽골어', foot: '한국어 ↔ 몽골어',
     aria_menu: '메뉴', aria_more: '옵션', aria_lang: '화면 언어 바꾸기 (한국어 ↔ Монгол)', aria_settings: '설정',
     aria_mascot: '몽글이 — 인사하기', aria_listen: '듣기 시작', aria_speak: '다시 듣기', aria_edit: '고쳐서 다시 번역',
-    opt_autoMic1: '마이크 자동 켜기', opt_autoMic0: '마이크 직접 켜기',
-    opt_speak1: '번역 결과 읽어주기', opt_speak0: '번역 결과 읽지 않기',
+    opt_autoMic1: '자동으로 켜기', opt_autoMic0: '직접 눌러서 켜기',
+    opt_speak1: '읽어주기', opt_speak0: '읽지 않기', opt_back1: '보여주기', opt_back0: '보여주지 않기',
+    set_conv_h: '대화', set_speak: '번역 결과 소리로 읽기', set_automic: '번역 뒤 상대 마이크', set_back: '역번역(전달된 뜻) 다시 확인',
+    big_ko: '한국어', big_mn: 'Монгол', big_ko_s: '눌러서 말하기', big_mn_s: 'Дарж ярих',
     opt_flip: '상대방 화면 뒤집기', opt_clear: '대화 지우기',
     hist_clear: '기록 삭제', hist_count: n => `${n}개`, chip_conv: '대화', chip_listen: '듣기',
     ph_listen: '마이크 버튼을 누르면 상대방 말을 계속 듣고 번역해요. 안내 방송이나 설명을 들을 때 쓰세요.',
@@ -586,8 +629,10 @@ const I18N = {
     name_ko: 'Солонгос', name_mn: 'Монгол', foot: 'Солонгос ↔ Монгол',
     aria_menu: 'Цэс', aria_more: 'Сонголт', aria_lang: 'Дэлгэцийн хэл солих (Монгол ↔ 한국어)', aria_settings: 'Тохиргоо',
     aria_mascot: 'Мэндлэх', aria_listen: 'Сонсож эхлэх', aria_speak: 'Дахин сонсох', aria_edit: 'Засаад дахин орчуулах',
-    opt_autoMic1: 'Микрофон автоматаар асаах', opt_autoMic0: 'Микрофоныг гараар асаах',
-    opt_speak1: 'Орчуулгыг чангаар унших', opt_speak0: 'Орчуулгыг уншихгүй',
+    opt_autoMic1: 'Автоматаар асаах', opt_autoMic0: 'Гараар дарж асаах',
+    opt_speak1: 'Унших', opt_speak0: 'Уншихгүй', opt_back1: 'Харуулах', opt_back0: 'Харуулахгүй',
+    set_conv_h: 'Яриа', set_speak: 'Орчуулгыг чангаар унших', set_automic: 'Орчуулгын дараа нөгөө микрофон', set_back: 'Буцаан орчуулгаар шалгах',
+    big_ko: '한국어', big_mn: 'Монгол', big_ko_s: '눌러서 말하기', big_mn_s: 'Дарж ярих',
     opt_flip: 'Эсрэг талын дэлгэцийг эргүүлэх', opt_clear: 'Яриаг устгах',
     hist_clear: 'Түүх устгах', hist_count: n => `${n} бичлэг`, chip_conv: 'Яриа', chip_listen: 'Сонсох',
     ph_listen: 'Микрофоны товчийг дарвал хүний яриаг тасралтгүй сонсож орчуулна. Зарлал, тайлбар сонсоход ашиглаарай.',
@@ -742,6 +787,15 @@ function makeMsg(feed, kind, lang){
     setPreview(s){ el.classList.add('pending', 'preview'); tx.classList.remove('dots'); tx.textContent = s; scrollEnd(feed); },
     setPending(){ el.classList.add('pending'); tx.textContent = ''; tx.classList.add('dots'); },
     setListening(on){ el.classList.toggle('listening', on); },
+    setBack(label, s){
+      let bk = el.querySelector('.back');
+      if (!s){ bk?.remove(); return; }
+      if (!bk){ bk = document.createElement('p'); bk.className = 'back'; el.insertBefore(bk, note); }
+      bk.textContent = '';
+      const i = document.createElement('i'); i.textContent = label;
+      bk.append(i, document.createTextNode(s));
+      scrollEnd(feed);
+    },
     setNote(s, err = false){ note.textContent = s; note.classList.toggle('err', err); scrollEnd(feed); },
     setSpeak(text, toLang){
       acts.querySelector('.speak:not(.edit)')?.remove();
@@ -767,6 +821,8 @@ function makeMsg(feed, kind, lang){
 }
 
 /* 대화 모드 말풍선: 말한 사람 칸엔 원문, 상대 칸엔 번역 */
+// 역번역 줄 제목 (말한 사람의 언어)
+const BACK_LABEL = { ko: '↺ 상대에게 이렇게 전달됐어요', mn: '↺ Ийм утгаар дамжлаа' };
 // 번역을 기다리는 동안 상대 칸에 보이는 안내 (그 칸을 보는 사람의 언어)
 const STATUS = {
   ko: { busy: '번역 중…', slow: '응답이 늦어요. 인터넷 연결을 확인하세요…' },
@@ -800,6 +856,7 @@ function addConv(lang, srcText = '', { listening = false } = {}){
       own.setNote(''); own.setSpeak(src, lang); oth.setText(dst); oth.setSpeak(dst, toLang);
       own.setEdit(() => startEdit(lang, src, api, ts));
     },
+    back(s){ own.setBack(BACK_LABEL[lang], s); },
     fail(msg){ finished = true; clearTimeout(slowT); own.setNote(msg, true); oth.remove(); own.setEdit(() => startEdit(lang, src, api, null)); refreshPlaceholders(); },
     remove(){ finished = true; clearTimeout(slowT); own.remove(); oth.remove(); refreshPlaceholders(); }
   };
@@ -812,6 +869,7 @@ function renderConv(){
   for (const h of history.filter(h => h.mode === 'conv')){
     const b = addConv(h.from, h.src);
     b.done(h.dst, LANGS[h.from].other, h.ts);
+    if (h.back && cfg.backTr) b.back(h.back);
   }
   refreshPlaceholders();
 }
@@ -903,6 +961,13 @@ function previewer(bubble, lang){
   };
 }
 
+/* 역번역 — 번역문을 다시 말한 사람 언어로 돌려 뜻이 맞게 전달됐는지 한 줄로 확인 (빠른 모델, 실패하면 조용히 생략) */
+function backTranslate(entry, bubble){
+  translate(entry.dst, LANGS[entry.from].other, 'back', { model: PREVIEW_MODEL, quiet: true })
+    .then(out => { if (!out) return; entry.back = out; saveHistory(); bubble.back(out); })
+    .catch(() => {});
+}
+
 /* 대화 모드: 한 마디 번역 → (읽어주기) → (다음 사람 듣기) */
 async function handleConv(lang, text, bubble, opts = {}){
   bubble.setSrc(text);
@@ -912,8 +977,10 @@ async function handleConv(lang, text, bubble, opts = {}){
     const toLang = LANGS[lang].other;
     const ts = Date.now();
     bubble.done(out, toLang, ts);
-    history.push({ from: lang, src: text, dst: out, ts, mode: 'conv' });
+    const entry = { from: lang, src: text, dst: out, ts, mode: 'conv' };
+    history.push(entry);
     saveHistory();
+    if (cfg.backTr) backTranslate(entry, bubble);
     if (cfg.autoSpeak) await speak(out, toLang);
     if (opts.auto){ if (autoOn && autoMode === 'alt') startConv(toLang, { auto: true }); }
     else if (cfg.autoMic && ui.view === 'conv' && !rec && !autoOn) startConv(toLang);
@@ -1731,10 +1798,7 @@ document.querySelectorAll('.nav').forEach(n => n.addEventListener('click', () =>
 
 const pop = $('#pop');
 function syncOpts(){
-  pop.querySelectorAll('[data-opt]').forEach(o => {
-    o.setAttribute('aria-checked', String(cfg[o.dataset.opt] === (o.dataset.val === '1')));
-  });
-  $('#flipOpt').setAttribute('aria-checked', String(ui.flipped));
+    $('#flipOpt').setAttribute('aria-checked', String(ui.flipped));
 }
 function closePop(){ pop.hidden = true; }
 $('#moreBtn').addEventListener('click', e => { e.stopPropagation(); syncOpts(); pop.hidden = !pop.hidden; });
@@ -1787,7 +1851,7 @@ $('#settingsBtn').addEventListener('click', () => {
   openDrawer(false);
   for (const [k, v] of Object.entries(cfg)){
     const el = form.elements[k];
-    if (el) el.value = v;
+    if (el) el.value = v === true ? '1' : v === false ? '0' : v;
   }
   dlg.showModal();
 });
@@ -1795,7 +1859,7 @@ dlg.addEventListener('close', () => {
   if (dlg.returnValue !== 'save') return;
   for (const k of Object.keys(DEFAULTS)){
     const el = form.elements[k];
-    if (el) cfg[k] = el.value.trim();
+    if (el) cfg[k] = typeof DEFAULTS[k] === 'boolean' ? el.value === '1' : el.value.trim();
   }
   saveJSON(CFG_KEY, cfg);
   sttToken = null;
