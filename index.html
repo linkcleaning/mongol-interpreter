@@ -482,7 +482,7 @@
       <button value="cancel" formnovalidate data-i18n="btn_cancel">취소</button>
       <button value="save" data-i18n="btn_save">저장</button>
     </div>
-    <p class="verline">한몽 통역 · v19</p>
+    <p class="verline">한몽 통역 · v20</p>
   </form>
 </dialog>
 
@@ -1004,12 +1004,18 @@ let rec = null, recLang = null;
 const SDK_URL = 'https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.45.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js';
 let sdkPromise = null;
 let sttToken = null;   // { token, region, exp }
+let sttFailInfo = '';
 async function getSttToken(){
   if (sttToken && sttToken.exp > Date.now()) return sttToken;
   let res;
   try { res = await serverFetch('/stt-token', { method: 'POST', timeout: 10000 }); }
   catch { throw Object.assign(new Error('net'), { code: 'network' }); }
-  if (!res.ok) throw Object.assign(new Error('token'), { code: 'azure-auth' });
+  if (!res.ok){
+    // 원인 확인용: 서버가 알려준 Azure 응답 번호를 함께 기록 (401·403 = 키 또는 지역 불일치)
+    let az = 0; try { az = (await res.json()).status || 0; } catch {}
+    sttFailInfo = `server ${res.status}${az ? ' / Azure ' + az : ''}`;
+    throw Object.assign(new Error('token'), { code: res.status === 429 ? 'too-many' : (az === 401 || az === 403) ? 'azure-auth' : 'azure' });
+  }
   const j = await res.json();
   sttToken = { token: j.token, region: j.region, exp: Date.now() + 8 * 60000 };   // 토큰 유효 10분 → 8분 뒤 갱신
   return sttToken;
@@ -1136,6 +1142,8 @@ function srErrorText(code, lang){
     'azure': 'e_azure'
   }[code];
   if (code === 'language-not-supported') return t('e_langns', lang);
+  if (code === 'too-many') return t('e_toomany');
+  if ((code === 'azure-auth' || code === 'azure') && sttFailInfo) return t(key) + ` (${sttFailInfo})`;
   return key ? t(key) : t('e_sr', code);
 }
 
